@@ -13,11 +13,11 @@ if (-not $listo) { Write-Host 'FALLO: la app no respondio'; exit 1 }
 $texto = 'nota-ci-' + (Get-Date -Format 'yyyyMMddHHmmss')
 $body = @{ texto = $texto } | ConvertTo-Json
 $post = Invoke-RestMethod -Method Post -Uri "$base/notas" -ContentType 'application/json' -Body $body
-if ($post.texto -ne $texto) { Write-Host "FALLO: POST devolvio '$($post.texto)' y se esperaba '$texto'"; exit 1 }
+if ($post.texto -cne $texto) { Write-Host "FALLO: POST devolvio '$($post.texto)' y se esperaba '$texto'"; exit 1 }
 
 # 3. Consultar y comprobar que la nota esta
 $lista = Invoke-RestMethod "$base/notas"
-$esta = $lista | Where-Object { $_.texto -eq $texto }
+$esta = $lista | Where-Object { $_.texto -ceq $texto }
 if (-not $esta) { Write-Host 'FALLO: la nota guardada no aparece en GET /notas'; exit 1 }
 
 Write-Host "OK: nota '$texto' guardada y consultada"

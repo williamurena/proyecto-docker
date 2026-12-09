@@ -1,0 +1,26 @@
+version: v1.0
+name: CI notas
+agent:
+  machine:
+    type: e1-standard-2
+    os_image: ubuntu2404
+global_job_config:
+  prologue:
+    commands:
+      - checkout
+      - cp .env.example .env
+  epilogue:
+    always:
+      commands:
+        - docker compose logs --no-color || true
+        - docker compose down -v --remove-orphans
+blocks:
+  - name: Construir y verificar
+    dependencies: []
+    task:
+      jobs:
+        - name: Compose y verificacion
+          commands:
+            - docker compose build
+            - docker compose up -d
+            - bash ci/verificar.sh

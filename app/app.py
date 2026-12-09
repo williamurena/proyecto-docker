@@ -56,7 +56,7 @@ def crear_nota():
             nuevo_id = cur.fetchone()[0]
     finally:
         conn.close()
-    return jsonify(id=nuevo_id, texto=texto.upper()), 201
+    return jsonify(id=nuevo_id, texto=texto), 201
 
 
 @app.get("/notas")
